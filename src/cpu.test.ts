@@ -126,4 +126,19 @@ describe("CPU", () => {
     expect(cpu.A).toBe(3);
     expect(cpu.PC).toBe(3);
   });
+
+  it("jmp jumps to specified address", () => {
+    const cpu = CreateCPU();
+
+    const program = new Uint8Array([
+      OpCode.JMP, 4, 0,
+      OpCode.HALT,
+      OpCode.HALT
+    ]);
+
+    cpu.loadProgram(program);
+    cpu.run();
+
+    expect(cpu.PC).toBe(5);
+  });
 });
