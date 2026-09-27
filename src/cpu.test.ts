@@ -141,4 +141,18 @@ describe("CPU", () => {
 
     expect(cpu.PC).toBe(5);
   });
+
+  it("bra always branches", () => {
+    const cpu = CreateCPU();
+
+    const program = new Uint8Array([
+      OpCode.BRA, 1,
+      OpCode.HALT,
+    ]);
+
+    cpu.loadProgram(program);
+    cpu.run();
+
+    expect(cpu.PC).toBe(4);
+  });
 });
