@@ -2,6 +2,7 @@ export interface CPU {
   PC: number;
   A: number;
   memory: Uint8Array;
+  loadProgram(program: Uint8Array): void;
   step(): boolean;
   run(): void;
 };
