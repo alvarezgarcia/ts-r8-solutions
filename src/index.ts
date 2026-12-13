@@ -1,2 +1,2 @@
 export { CreateCPU } from './cpu';
-export { CPU } from './cpu.types';
+export { CPU, OpCode } from './cpu.types';
